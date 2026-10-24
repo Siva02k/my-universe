@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ta" class="lock-active">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>My Universe ❤️ 4010</title>
+  
+  <!-- Google Fonts for romantic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="lock-active">
+
+  <!-- ========================================================
+       1. LOCK SCREEN (Visible by default, 100vh / 100svh)
+       ======================================================== -->
+  <section id="lockScreen" class="lock-screen" aria-label="Heart Security Lock Screen">
+    <!-- Ambient Canvas for floating particles & twinkling stars -->
+    <canvas id="lockCanvas" class="lock-canvas"></canvas>
+    
+    <!-- Floating background glow orbs -->
+    <div class="ambient-glow orb-1"></div>
+    <div class="ambient-glow orb-2"></div>
+    <div class="ambient-glow orb-3"></div>
+
+    <div class="lock-content-wrapper">
+      <!-- Title text -->
+      <p class="lock-subtitle">Unakku mattum dhaan indha secret... ❤️</p>
+
+      <!-- Animated Heart Padlock Container -->
+      <div class="heart-lock-stage" id="heartLockStage" role="img" aria-label="Animated Heart Lock">
+        <!-- Heart burst particle emitter anchor -->
+        <div class="heart-burst-emitter" id="lockBurstEmitter"></div>
+
+        <div class="heart-lock-widget" id="heartLockWidget">
+          <!-- Padlock Shackle (SVG) -->
+          <svg class="lock-shackle" id="lockShackle" viewBox="0 0 100 80" aria-hidden="true">
+            <defs>
+              <linearGradient id="shackleGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffe699"/>
+                <stop offset="50%" stop-color="#ffd166"/>
+                <stop offset="100%" stop-color="#cc8800"/>
+              </linearGradient>
+            </defs>
+            <path d="M 28 80 V 38 C 28 14 72 14 72 38 V 80" 
+                  fill="none" 
+                  stroke="url(#shackleGold)" 
+                  stroke-width="12" 
+                  stroke-linecap="round"/>
+          </svg>
+
+          <!-- Heart Padlock Body (SVG) -->
+          <svg class="heart-body-svg" id="heartBodySvg" viewBox="0 0 160 145" aria-hidden="true">
+            <defs>
+              <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff3b71"/>
+                <stop offset="45%" stop-color="#e60049"/>
+                <stop offset="100%" stop-color="#8f0029"/>
+              </linearGradient>
+              <linearGradient id="unlockedGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff7597"/>
+                <stop offset="50%" stop-color="#ff2e63"/>
+                <stop offset="100%" stop-color="#bd003c"/>
+              </linearGradient>
+              <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="6" result="blur"/>
+                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+              </filter>
+            </defs>
+            <!-- Heart Body Path -->
+            <path class="heart-body-path" id="heartBodyPath"
+                  d="M 80 135 C 20 90 2 60 2 35 C 2 14 18 2 38 2 C 55 2 71 14 80 27 C 89 14 105 2 122 2 C 142 2 158 14 158 35 C 158 60 140 90 80 135 Z"
+                  fill="url(#heartGradient)"
+                  filter="url(#softGlow)"/>
+          </svg>
+
+          <!-- Center Icon Transformation: Locked 🔒 to Unlocked Heart ❤️ -->
+          <div class="lock-center-icon-wrap" id="lockCenterIconWrap">
+            <span class="lock-state-icon icon-locked" id="iconLocked" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="keyhole-svg">
+                <path fill="#ffd166" d="M12 2C9.24 2 7 4.24 7 7v3H6c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8c0-1.1-.9-2-2-2h-1V7c0-2.76-2.24-5-5-5zm0 13c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+              </svg>
+            </span>
+            <span class="lock-state-icon icon-unlocked hidden" id="iconUnlocked" aria-hidden="true">
+              💖
+            </span>
+          </div>
+
+          <!-- Pulsing ambient heart halo -->
+          <div class="lock-pulse-ring" id="lockPulseRing"></div>
+        </div>
+      </div>
+
+      <!-- Instruction / prompt text -->
+      <p class="lock-instruction">Indha heart-ah open panna password enter pannunga.</p>
+
+      <!-- 4-Digit Password Input Group -->
+      <div class="pin-input-group" id="pinInputGroup" role="group" aria-label="Enter 4 digit password">
+        <input type="text"
+               id="digit-0"
+               class="pin-digit-box"
+               inputmode="numeric"
+               pattern="[0-9]*"
+               maxlength="1"
+               autocomplete="off"
+               aria-label="First digit of password"
+               data-index="0"
+               autofocus>
+        <input type="text"
+               id="digit-1"
+               class="pin-digit-box"
+               inputmode="numeric"
+               pattern="[0-9]*"
+               maxlength="1"
+               autocomplete="off"
+               aria-label="Second digit of password"
+               data-index="1">
+        <input type="text"
+               id="digit-2"
+               class="pin-digit-box"
+               inputmode="numeric"
+               pattern="[0-9]*"
+               maxlength="1"
+               autocomplete="off"
+               aria-label="Third digit of password"
+               data-index="2">
+        <input type="text"
+               id="digit-3"
+               class="pin-digit-box"
+               inputmode="numeric"
+               pattern="[0-9]*"
+               maxlength="1"
+               autocomplete="off"
+               aria-label="Fourth digit of password"
+               data-index="3">
+      </div>
+
+      <!-- Feedback / Error / Success Message Container -->
+      <div class="lock-message-box" id="lockMessage" aria-live="polite"></div>
+
+      <!-- Unlock My Heart Button -->
+      <button type="button" class="unlock-btn" id="unlockBtn" aria-label="Unlock My Heart">
+        <span class="btn-text">Unlock My Heart ❤️</span>
+        <span class="btn-glow"></span>
+      </button>
+
+      <!-- Subtle hint badge (never exposes the password) -->
+      <div class="lock-footer-hint">
+        <span>🔒 Only for the special one</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       2. AUTOMATIC POPUP AFTER UNLOCK ("Unkitta onnu sollanum...")
+       ======================================================== -->
+  <div id="sorryPopup" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sorryPopupTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card" id="sorryModalCard">
+      <!-- Floating heart decor on modal -->
+      <div class="modal-heart-badge">💌</div>
+      
+      <h2 class="modal-title" id="sorryPopupTitle">Unkitta onnu sollanum... ❤️</h2>
+      
+      <div class="modal-message-body">
+        <p class="sorry-lead">Sorry...</p>
+        <p>Naan perfect illa.</p>
+        <p>Sila neram naan pesina words un heart-ah hurt pannirukkalam.</p>
+        <p>Sila neram unna purinjikaama irundhirukkalam.</p>
+        <p>Aana oru vishayam mattum true...</p>
+        <p class="sorry-highlight">Unna lose panna naan virumbala.</p>
+        <p class="sorry-closing">Indha heart-la unakku irukkura place romba special.</p>
+      </div>
+
+      <div class="modal-action">
+        <button type="button" id="openHeartBtn" class="open-heart-btn" aria-label="Open My Heart">
+          <span class="btn-title">Open My Heart ❤️</span>
+          <span class="btn-sparkles">✨</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Heart Particles Container for Burst Animations -->
+  <div id="particlesOverlay" class="particles-overlay" aria-hidden="true"></div>
+
+  <!-- ========================================================
+       3. MAIN WEBSITE (Hidden until unlocked)
+       ======================================================== -->
+  <main id="mainWebsite" class="main-website hidden" aria-hidden="true">
+    
+    <!-- Romantic Navigation Bar -->
+    <header class="romantic-navbar">
+      <div class="nav-container">
+        <a href="#heroSection" class="nav-logo">
+          <span class="heart-symbol">❤️</span>
+          <span class="logo-title">My Universe</span>
+          <span class="logo-code">4010</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#heroSection" class="nav-item">Home</a>
+          <a href="#memoriesSection" class="nav-item">Memories</a>
+          <a href="#promiseSection" class="nav-item">Promise</a>
+          <a href="#sorrySection" class="nav-item">Sorry</a>
+          <a href="#loveGameSection" class="nav-item">Love Game</a>
+        </nav>
+
+        <div class="nav-controls">
+          <!-- Background Audio Synthesizer Toggle -->
+          <button type="button" id="musicToggleBtn" class="control-icon-btn" title="Toggle Romantic Melody" aria-label="Toggle Romantic Melody">
+            <span id="musicIcon">🎵</span>
+          </button>
+          <!-- Restart Lock Experience Button -->
+          <button type="button" id="restartLockBtn" class="control-icon-btn restart-btn" title="Relive Lock Screen" aria-label="Relive Lock Screen">
+            <span>🔒 Restart</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: HERO / 4010 SECTION -->
+    <section id="heroSection" class="hero-section">
+      <div class="hero-bg-glow"></div>
+      <div class="container hero-container">
+        <div class="hero-badge">
+          <span>✨ 4010 • Our Sacred Code ✨</span>
+        </div>
+
+        <h1 class="hero-title">
+          You Are My <span class="gradient-text">Entire Universe</span>
+        </h1>
+
+        <p class="hero-tamil-quote">
+          "Nee illama en ulagam muzhuvadhumae empty dhaan... <br>
+          En ovvoru ninaivilum, ovvoru thudipilum nee mattum dhaan irukka."
+        </p>
+
+        <!-- Interactive Love Meter / Stats -->
+        <div class="hero-stats-grid">
+          <div class="stat-card glass-panel">
+            <span class="stat-icon">🔐</span>
+            <span class="stat-value">4010</span>
+            <span class="stat-label">Heart Password</span>
+          </div>
+          <div class="stat-card glass-panel">
+            <span class="stat-icon">♾️</span>
+            <span class="stat-value">Infinite</span>
+            <span class="stat-label">Love For You</span>
+          </div>
+          <div class="stat-card glass-panel">
+            <span class="stat-icon">💖</span>
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Only Yours</span>
+          </div>
+          <div class="stat-card glass-panel">
+            <span class="stat-icon">⏳</span>
+            <span class="stat-value">Forever</span>
+            <span class="stat-label">Holding Your Hand</span>
+          </div>
+        </div>
+
+        <div class="hero-cta-buttons">
+          <a href="#memoriesSection" class="primary-pill-btn">Explore Our Memories 📸</a>
+          <button type="button" class="secondary-pill-btn" id="sendLovePulseBtn">Send Love Hugs 💓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MEMORIES SECTION -->
+    <section id="memoriesSection" class="memories-section section-padding">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Sweetest Moments</span>
+          <h2 class="section-heading">Treasured Memories 💕</h2>
+          <p class="section-subheading">Unkooda irundha ovvoru nodiyum en vazhkaiyoda azhagiya tharunam.</p>
+        </div>
+
+        <div class="memories-grid">
+          <!-- Memory Card 1 -->
+          <article class="memory-card glass-panel">
+            <div class="memory-img-box memory-gradient-1">
+              <span class="memory-emoji">✨</span>
+              <span class="memory-tag">The Beginning</span>
+            </div>
+            <div class="memory-body">
+              <span class="memory-date">Special Day</span>
+              <h3 class="memory-title">First Time We Spoke</h3>
+              <p class="memory-desc">
+                Aniku start aana chinna conversation, iniku en vazhkaiyae aagidum nu naan nenachu kooda paakala. En life-la nadandha best magic nee dhaan.
+              </p>
+              <div class="memory-footer">
+                <button type="button" class="heart-react-btn" aria-label="Like memory">❤️ <span class="like-count">4010</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Memory Card 2 -->
+          <article class="memory-card glass-panel">
+            <div class="memory-img-box memory-gradient-2">
+              <span class="memory-emoji">🌸</span>
+              <span class="memory-tag">Pure Happiness</span>
+            </div>
+            <div class="memory-body">
+              <span class="memory-date">Every Laugh</span>
+              <h3 class="memory-title">Your Beautiful Smile</h3>
+              <p class="memory-desc">
+                Nee sirikkum podhu un kannula theriyura azhagu... adha paaka en rendu kannu pathaadhu. Un smile enaku ulagathula irukura ella stress-ayum marakka vaikkum.
+              </p>
+              <div class="memory-footer">
+                <button type="button" class="heart-react-btn" aria-label="Like memory">❤️ <span class="like-count">Infinity</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Memory Card 3 -->
+          <article class="memory-card glass-panel">
+            <div class="memory-img-box memory-gradient-3">
+              <span class="memory-emoji">🌙</span>
+              <span class="memory-tag">Midnight Talks</span>
+            </div>
+            <div class="memory-body">
+              <span class="memory-date">Late Nights</span>
+              <h3 class="memory-title">Deep Conversations</h3>
+              <p class="memory-desc">
+                Naama pesina chinna chinna vishayangal, un kovam, un anbu, un kadhaigal... ivai ellam en idhayathula aazhama pathinju pochu.
+              </p>
+              <div class="memory-footer">
+                <button type="button" class="heart-react-btn" aria-label="Like memory">❤️ <span class="like-count">Pure Soul</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Memory Card 4 -->
+          <article class="memory-card glass-panel">
+            <div class="memory-img-box memory-gradient-4">
+              <span class="memory-emoji">🔐</span>
+              <span class="memory-tag">Secret Code</span>
+            </div>
+            <div class="memory-body">
+              <span class="memory-date">Always & Forever</span>
+              <h3 class="memory-title">Our Secret 4010</h3>
+              <p class="memory-desc">
+                Indha number oru normal digit illa. Enakku mattum therinja, unakku mattum sonna, namma rendu peroda idhayatha inaikkum secret chord.
+              </p>
+              <div class="memory-footer">
+                <button type="button" class="heart-react-btn" aria-label="Like memory">❤️ <span class="like-count">Locked In Heart</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PROMISE SECTION -->
+    <section id="promiseSection" class="promise-section section-padding">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">From My Soul</span>
+          <h2 class="section-heading">My Promises To You 💍</h2>
+          <p class="section-subheading">Vaarthaigal mattum illa... Idhu en idhayathin unmaiyaana sathiyam.</p>
+        </div>
+
+        <div class="promises-list">
+          <div class="promise-item glass-panel">
+            <div class="promise-number">01</div>
+            <div class="promise-content">
+              <h3>I Promise to Listen & Understand</h3>
+              <p>Un kovathula kooda oru niyayam irukkum nu purinjippen. Enakku un feelings dhaan eppovum first priority.</p>
+            </div>
+            <div class="promise-seal">🤝</div>
+          </div>
+
+          <div class="promise-item glass-panel">
+            <div class="promise-number">02</div>
+            <div class="promise-content">
+              <h3>I Promise Never to Let You Go</h3>
+              <p>Enna sanda vandhaalum, evvalavu periya vishayam aanaalum, un kaiya vida maaten. Namma love eppavum win aagum.</p>
+            </div>
+            <div class="promise-seal">🛡️</div>
+          </div>
+
+          <div class="promise-item glass-panel">
+            <div class="promise-number">03</div>
+            <div class="promise-content">
+              <h3>I Promise to Protect Your Smile</h3>
+              <p>Un kannula oru thuli kanneer kooda ennaala vara koodaadhu nu eppovum paathupen. Always keeping you happy.</p>
+            </div>
+            <div class="promise-seal">✨</div>
+          </div>
+
+          <div class="promise-item glass-panel">
+            <div class="promise-number">04</div>
+            <div class="promise-content">
+              <h3>I Promise Code 4010 is Yours Alone</h3>
+              <p>En heart lock-oda key unkitta mattum dhaan irukku. Inimeyum ver yarukkum adhu thirakkadhu.</p>
+            </div>
+            <div class="promise-seal">❤️</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SORRY SECTION -->
+    <section id="sorrySection" class="sorry-section section-padding">
+      <div class="container">
+        <div class="sorry-card glass-panel text-center">
+          <span class="sorry-badge-icon">🥺🕊️</span>
+          <h2 class="sorry-title">Manasara Ketkura Sorry...</h2>
+          
+          <div class="sorry-letter-box">
+            <p>
+              "En meedha thappu irukku nu theriyum podhu manasu romba valikudhu.<br>
+              Naan sonna sila vaarthaigal un manasa kayapaduthirundha, mannichidu.<br>
+              Un mela irukura anbu konjam kooda koraialla... innum athigama aayirukku.<br>
+              Nee illama naan complete illa."
+            </p>
+          </div>
+
+          <!-- Interactive Forgiveness Mechanism -->
+          <div class="forgive-interaction" id="forgiveInteraction">
+            <p class="forgive-prompt">Enna mannichitiya thanga pulla? 🥺</p>
+            <div class="forgive-buttons">
+              <button type="button" class="forgive-btn yes-btn" id="forgiveYesBtn">
+                Aama, Mannichiten! ❤️
+              </button>
+              <button type="button" class="forgive-btn playful-no-btn" id="forgiveNoBtn">
+                Mannikka maaten 😜
+              </button>
+            </div>
+            <div id="forgiveMessage" class="forgive-response-message hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: LOVE GAME SECTION -->
+    <section id="loveGameSection" class="love-game-section section-padding">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Fun & Romance</span>
+          <h2 class="section-heading">Catch My Love Hearts 🎮</h2>
+          <p class="section-subheading">Catch the falling hearts to fill our love meter to 100%!</p>
+        </div>
+
+        <div class="game-wrapper glass-panel">
+          <div class="game-hud">
+            <div class="hud-item">
+              <span class="hud-label">Score:</span>
+              <span class="hud-value" id="gameScore">0</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-label">Love Meter:</span>
+              <div class="game-meter-bar">
+                <div class="game-meter-fill" id="gameMeterFill" style="width: 0%"></div>
+              </div>
+              <span class="hud-percentage" id="gameMeterPercent">0%</span>
+            </div>
+          </div>
+
+          <!-- Game Arena -->
+          <div class="game-arena" id="gameArena">
+            <div class="game-start-overlay" id="gameStartOverlay">
+              <p class="game-intro-text">Click below to start catching hearts!</p>
+              <button type="button" class="primary-pill-btn" id="startGameBtn">Start Game 🕹️</button>
+            </div>
+            <!-- Hearts will be dynamically spawned here -->
+          </div>
+
+          <div class="game-win-banner hidden" id="gameWinBanner">
+            🎉 100% LOVE FILLED! "Un mela irukura anbu eppovum infinite dhaan!" ❤️
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FOOTER / RESTART -->
+    <footer class="romantic-footer">
+      <div class="container footer-content">
+        <div class="footer-heart-symbol">❤️ 4010 ❤️</div>
+        <p class="footer-text">Built with all my love, especially for you.</p>
+        <p class="footer-subtext">Every time you open this, remember you are treasured.</p>
+        
+        <div class="footer-actions">
+          <button type="button" class="footer-restart-btn" id="footerRestartBtn">
+            🔄 Relive The Opening Secret Screen
+          </button>
+        </div>
+        
+        <p class="footer-copyright">Forever & Always • My Universe</p>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
